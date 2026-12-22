@@ -16,8 +16,7 @@ function renderMatches() {
     matchesList.innerHTML = `
       <div class="match-card">
         <p>لا توجد مباريات متاحة حالياً</p>
-      </div>
-    `;
+      </div>`;
     return;
   }
 
@@ -31,8 +30,7 @@ function renderMatches() {
       <div class="match-info">
         ${match.league || ""} · ${match.time || ""}
       </div>
-      <button class="watch-btn"
-        onclick="watchMatch('${match.id}')">
+      <button class="watch-btn" data-watch="${match.id}">
         مشاهدة المباراة
       </button>
     </div>
@@ -50,17 +48,21 @@ function renderLeagues() {
 
 function watchMatch(id) {
   const match = window.HSCORE_DATA.matches.find(m => m.id === id);
-
   if (!match) return;
 
-  playerContainer.innerHTML = `
-    <p>لا يوجد رابط بث مضاف لهذه المباراة.</p>
-  `;
+  playerContainer.innerHTML =
+    "<p>لا يوجد رابط بث مضاف لهذه المباراة.</p>";
 
   document.getElementById("playerSection")
-    .scrollIntoView({behavior:"smooth"});
+    .scrollIntoView({ behavior: "smooth" });
 }
 
+matchesList.addEventListener("click", event => {
+  const button = event.target.closest("[data-watch]");
+  if (button) watchMatch(button.dataset.watch);
+});
+
+// أزرار تصنيف المباريات
 document.querySelectorAll("[data-filter]").forEach(button => {
   button.addEventListener("click", () => {
     document.querySelectorAll("[data-filter]").forEach(b =>
@@ -73,24 +75,49 @@ document.querySelectorAll("[data-filter]").forEach(button => {
   });
 });
 
-document.getElementById("themeBtn").addEventListener("click", () => {
-  document.body.classList.toggle("light-mode");
-});
-
+// أزرار التنقل
 document.querySelectorAll("[data-page]").forEach(button => {
   button.addEventListener("click", () => {
+    const page = button.dataset.page;
+
     const sections = {
       home: document.querySelector(".hero"),
-      matches: matchesList,
-      leagues: leaguesList
+      matches: document.querySelector(".section"),
+      leagues: leaguesList.closest(".section")
     };
 
-    sections[button.dataset.page]?.scrollIntoView({
-      behavior:"smooth"
+    if (!sections[page]) return;
+
+    document.querySelectorAll("[data-page]").forEach(b =>
+      b.classList.remove("active")
+    );
+
+    button.classList.add("active");
+
+    sections[page].scrollIntoView({
+      behavior: "smooth",
+      block: "start"
     });
   });
 });
 
+// الوضع الليلي والنهاري
+const themeBtn = document.getElementById("themeBtn");
+
+themeBtn.addEventListener("click", () => {
+  document.body.classList.toggle("light-mode");
+
+  const isLight = document.body.classList.contains("light-mode");
+
+  themeBtn.textContent = isLight ? "🌙" : "☀";
+  localStorage.setItem("hscore-theme", isLight ? "light" : "dark");
+});
+
+if (localStorage.getItem("hscore-theme") === "light") {
+  document.body.classList.add("light-mode");
+  themeBtn.textContent = "🌙";
+}
+
 renderMatches();
 renderLeagues();
-
+   
