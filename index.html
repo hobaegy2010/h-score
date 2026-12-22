@@ -1,1 +1,67 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <title>H SCORE | مباريات اليوم</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="logo">H <span>SCORE</span></div>
+    <button id="themeBtn">☀</button>
+  </header>
+
+  <nav class="nav">
+    <button class="active" data-page="home">الرئيسية</button>
+    <button data-page="matches">المباريات</button>
+    <button data-page="leagues">البطولات</button>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <p>WELCOME TO H SCORE</p>
+      <h1>عالم كرة القدم بين يديك</h1>
+      <span>تابع النتائج والمباريات والإحصائيات</span>
+    </section>
+
+    <section class="filters">
+      <button class="active" data-filter="all">الكل</button>
+      <button data-filter="live">مباشر</button>
+      <button data-filter="upcoming">قادمة</button>
+      <button data-filter="finished">انتهت</button>
+    </section>
+
+    <section class="section">
+      <h2>⚽ مباريات اليوم</h2>
+      <div id="matchesList"></div>
+    </section>
+
+    <section class="section">
+      <h2>🏆 البطولات</h2>
+      <div id="leaguesList"></div>
+    </section>
+
+    <section class="section" id="playerSection">
+      <h2>📺 مشاهدة المباراة</h2>
+      <div id="playerContainer">
+        <p>اختر مباراة لعرض المشغل</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="logo">H <span>SCORE</span></div>
+    <p>جميع الحقوق محفوظة © H SCORE</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="player-manager.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
+
