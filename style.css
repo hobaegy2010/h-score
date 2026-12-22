@@ -1,1 +1,240 @@
 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #080d18;
+  --card: #111a2b;
+  --card2: #17243a;
+  --text: #ffffff;
+  --muted: #9ba9bd;
+  --accent: #00d9a0;
+  --border: #26354b;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+.topbar {
+  height: 75px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0d1524;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+#themeBtn {
+  background: var(--card2);
+  color: white;
+  padding: 10px 15px;
+  border-radius: 10px;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px;
+  background: #0d1524;
+}
+
+.nav button,
+.filters button {
+  background: var(--card);
+  color: var(--muted);
+  padding: 12px 22px;
+  border-radius: 9px;
+}
+
+.nav button.active,
+.filters button.active {
+  background: var(--accent);
+  color: #06150f;
+  font-weight: bold;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px 18px;
+}
+
+.hero {
+  padding: 55px 25px;
+  text-align: center;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #102d3c, #14213c, #123c36);
+  margin-bottom: 25px;
+}
+
+.hero p {
+  color: var(--accent);
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.hero span {
+  color: var(--muted);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.section {
+  margin: 30px 0;
+}
+
+.section h2 {
+  font-size: 22px;
+  margin-bottom: 18px;
+  border-right: 4px solid var(--accent);
+  padding-right: 12px;
+}
+
+#matchesList,
+#leaguesList {
+  display: grid;
+  gap: 15px;
+}
+
+.match-card,
+.league-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.match-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.teams {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-weight: bold;
+}
+
+.score {
+  color: var(--accent);
+  font-size: 21px;
+}
+
+.match-info {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.watch-btn {
+  background: var(--accent);
+  color: #06150f;
+  padding: 11px 18px;
+  border-radius: 9px;
+  font-weight: bold;
+}
+
+.league-card {
+  color: var(--text);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+#playerContainer {
+  min-height: 220px;
+  background: #02060d;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--muted);
+  overflow: hidden;
+}
+
+#playerContainer iframe,
+#playerContainer video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+footer {
+  background: #0d1524;
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
+  margin-top: 50px;
+}
+
+footer p {
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  .hero h1 {
+    font-size: 24px;
+  }
+
+  .nav {
+    gap: 5px;
+  }
+
+  .nav button {
+    padding: 10px 13px;
+  }
+
+  .match-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .teams {
+    justify-content: center;
+  }
+
+  .watch-btn {
+    width: 100%;
+  }
+}
+
