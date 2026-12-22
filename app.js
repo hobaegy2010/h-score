@@ -1,4 +1,3 @@
-
 const matchesList = document.getElementById("matchesList");
 const leaguesList = document.getElementById("leaguesList");
 const playerContainer = document.getElementById("playerContainer");
