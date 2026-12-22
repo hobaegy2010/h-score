@@ -9,19 +9,17 @@ let currentLeague = "all";
 const data = window.HSCORE_DATA;
 
 function renderLeagues() {
-  const leagues = data.leagues || [];
-
   leaguesList.innerHTML = `
     <div class="league-card ${currentLeague === "all" ? "active" : ""}"
-         data-league="all">
+         data-league="all" role="button" tabindex="0">
       <span>⚽</span>
       <strong>كل الدوريات</strong>
     </div>
-    ${leagues.map(league => `
+    ${data.leagues.map(league => `
       <div class="league-card ${currentLeague === league.id ? "active" : ""}"
-           data-league="${league.id}">
+           data-league="${league.id}" role="button" tabindex="0">
         <span>${league.icon}</span>
-        <strong>${league.name.ar || league.name}</strong>
+        <strong>${league.name}</strong>
       </div>
     `).join("")}
   `;
@@ -31,22 +29,24 @@ function renderMatches() {
   const matches = data.matches || [];
 
   const filtered = matches.filter(match => {
-    const status = currentFilter === "all" ||
-                   match.status === currentFilter;
+    const statusMatch =
+      currentFilter === "all" || match.status === currentFilter;
 
-    const league = currentLeague === "all" ||
-      String(match.leagueId || match.league_id || match.league) ===
-      String(currentLeague);
+    const matchLeague =
+      match.leagueId || match.league_id || match.league || "";
 
-    return status && league;
+    const leagueMatch =
+      currentLeague === "all" ||
+      String(matchLeague) === currentLeague;
+
+    return statusMatch && leagueMatch;
   });
 
   if (!filtered.length) {
     matchesList.innerHTML = `
       <div class="match-card">
         <p>لا توجد مباريات متاحة حالياً</p>
-      </div>
-    `;
+      </div>`;
     return;
   }
 
@@ -60,12 +60,17 @@ function renderMatches() {
       <div class="match-info">
         ${match.league || ""} · ${match.time || ""}
       </div>
+      <button class="watch-btn" data-watch="${match.id}">
+        مشاهدة المباراة
+      </button>
     </div>
   `).join("");
 }
 
+// اختيار الدوري
 leaguesList.addEventListener("click", event => {
-  const card = event.target.closest("[data-league]");
+  const card = event.target.closest(".league-card[data-league]");
+
   if (!card) return;
 
   currentLeague = card.dataset.league;
@@ -74,6 +79,45 @@ leaguesList.addEventListener("click", event => {
   renderMatches();
 });
 
+// دعم الضغط بلوحة المفاتيح
+leaguesList.addEventListener("keydown", event => {
+  if (event.key !== "Enter" && event.key !== " ") return;
+
+  const card = event.target.closest(".league-card[data-league]");
+  if (!card) return;
+
+  event.preventDefault();
+  currentLeague = card.dataset.league;
+
+  renderLeagues();
+  renderMatches();
+});
+
+// مشاهدة المباراة
+function watchMatch(id) {
+  const match = data.matches.find(
+    m => String(m.id) === String(id)
+  );
+
+  if (!match) return;
+
+  if (window.HSCORE_PLAYER) {
+    window.HSCORE_PLAYER.open(match);
+  } else {
+    playerContainer.innerHTML =
+      "<p>لا يوجد رابط بث مضاف لهذه المباراة.</p>";
+  }
+
+  document.getElementById("playerSection")
+    .scrollIntoView({ behavior: "smooth" });
+}
+
+matchesList.addEventListener("click", event => {
+  const button = event.target.closest("[data-watch]");
+  if (button) watchMatch(button.dataset.watch);
+});
+
+// تصنيف المباريات
 document.querySelectorAll("[data-filter]").forEach(button => {
   button.addEventListener("click", () => {
     currentFilter = button.dataset.filter;
@@ -86,6 +130,7 @@ document.querySelectorAll("[data-filter]").forEach(button => {
   });
 });
 
+// التنقل بين الصفحات
 document.querySelectorAll("[data-page]").forEach(button => {
   button.addEventListener("click", () => {
     const sections = {
@@ -108,6 +153,7 @@ document.querySelectorAll("[data-page]").forEach(button => {
   });
 });
 
+// الوضع الليلي والنهاري
 const themeBtn = document.getElementById("themeBtn");
 
 if (themeBtn) {
